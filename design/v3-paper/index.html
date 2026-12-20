@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA//LOG — 沙宁 · 后端开发工程师（V3-P 羊皮纸卡片）</title>
+<link rel="stylesheet" href="skin.css">
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<div class="crt" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="hud-inner">
+    <a class="brand" href="#"><span class="brand-mark"></span>NOVA<em>//</em>LOG</a>
+    <nav class="nav">
+      <a class="active" href="#">首页</a>
+      <a href="#projects">项目库</a>
+      <a href="#journal">冒险日志</a>
+      <a href="#about">关于</a>
+    </nav>
+    <div class="hud-right">
+      <span class="status"><i class="dot"></i>ONLINE</span>
+      <span class="clock px">UTC+8 / 22:14</span>
+      <button class="hud-btn px" type="button">SFX OFF</button>
+      <button class="hud-btn px" type="button">搜索</button>
+      <a class="btn btn-ghost btn-sm" href="#about">发送邀请函</a>
+      <button class="menu-btn" type="button" aria-label="打开菜单"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-sky" aria-hidden="true">
+      <span class="moon"></span>
+      <span class="cloud cloud-a"></span>
+      <span class="cloud cloud-b"></span>
+      <span class="horizon"></span>
+    </div>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="num px">00</span>PLAYER PROFILE · 玩家档案</p>
+        <h1>把每一行代码，<br>都存成一次<span class="hl">升级</span>。</h1>
+        <p class="lede">我是<b>沙宁</b>，一名后端开发工程师。这里是我的存档点：做过的项目、正在补的技术，以及还没点亮的那部分技能树。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects"><img class="btn-ico" src="assets/icon-sword.png" alt="">进入项目库</a>
+          <a class="btn btn-ghost" href="#journal"><img class="btn-ico" src="assets/icon-scroll.png" alt="">翻阅冒险日志</a>
+        </div>
+
+        <ul class="stat-strip">
+          <li>
+            <img src="assets/icon-chest.png" alt="">
+            <div><b class="px">2</b><span>项目存档</span></div>
+          </li>
+          <li>
+            <img src="assets/icon-scroll.png" alt="">
+            <div><b class="px">8</b><span>篇学习日志</span></div>
+          </li>
+          <li>
+            <img src="assets/icon-flame.png" alt="">
+            <div><b class="px">5</b><span>30 天活跃</span></div>
+          </li>
+          <li>
+            <img src="assets/icon-chip.png" alt="">
+            <div><b class="px">8</b><span>技术栈</span></div>
+          </li>
+        </ul>
+
+        <div class="now-bar">
+          <img class="now-ico" src="assets/icon-hourglass.png" alt="">
+          <span class="px now-label">NOW</span>
+          <p>复盘 AI 网关的渠道预置与 License 联动设计</p>
+        </div>
+      </div>
+
+      <!-- character card -->
+      <aside class="char-card win">
+        <div class="cc-head"><span class="px">PLAYER CARD</span><span class="tag-live"><i class="dot"></i>在线</span></div>
+        <div class="cc-avatar">
+          <div class="avatar-frame"><img src="assets/avatar.png" alt="沙宁 的像素头像"></div>
+          <span class="lv px">LV<span>8</span></span>
+        </div>
+        <h3 class="cc-name">沙宁 <em class="px">SHA NING</em></h3>
+        <p class="cc-class">后端开发工程师</p>
+
+        <div class="xp">
+          <div class="xp-head"><span class="px">EXP</span><span class="px">120 / 300</span></div>
+          <div class="xp-bar"><i style="width:40%"></i></div>
+        </div>
+
+        <div class="attrs">
+          <div class="attr"><img src="assets/icon-sword.png" alt=""><span>后端 BACKEND</span><b class="px">82</b><i style="--w:82%"></i></div>
+          <div class="attr"><img src="assets/icon-db.png" alt=""><span>数据存储 DATA</span><b class="px">78</b><i style="--w:78%"></i></div>
+          <div class="attr"><img src="assets/icon-gear.png" alt=""><span>中间件 MIDDLEWARE</span><b class="px">72</b><i style="--w:72%"></i></div>
+          <div class="attr"><img src="assets/icon-hammer.png" alt=""><span>工程化 DEVOPS</span><b class="px">76</b><i style="--w:76%"></i></div>
+        </div>
+
+        <div class="cc-equip">
+          <span class="px equip-label">装备中 / EQUIPPED</span>
+          <div class="chips">
+            <span>Java</span><span>Spring Boot</span><span>Go</span><span>Gin</span>
+            <span>PostgreSQL</span><span>Elasticsearch</span><span>Redis</span><span class="hot">Docker</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="num px">01</span>PROJECTS · 项目库</p>
+          <h2><img class="h2-ico" src="assets/icon-chest.png" alt="">装备与作品<em class="px">/ EQUIPMENT</em></h2>
+        </div>
+        <p class="sec-desc">从周末实验到真正上线的产品。每一件都标注了稀有度、当前状态，以及做它时踩过的坑。</p>
+      </div>
+
+      <div class="filter-row">
+        <button class="filter on" type="button">全部<i class="px">2</i></button>
+        <button class="filter" type="button">Web<i class="px">1</i></button>
+        <button class="filter" type="button">工具<i class="px">1</i></button>
+        <button class="filter" type="button">实验<i class="px">0</i></button>
+        <button class="filter" type="button">已上线<i class="px">2</i></button>
+      </div>
+
+      <div class="proj-grid">
+        <article class="proj-card r-epic win">
+          <div class="pc-art" style="background-image:url('assets/cover-isoc.png')">
+            <span class="pc-no px">ISOC-PLATFORM / 01</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-meta"><span class="rarity px">史诗 · EPIC</span><span class="pc-year px">2026</span></div>
+            <h3>ISOC 安全运营平台<em class="px">ISOC SECURITY OPS</em></h3>
+            <p>面向工业控制网络的安全运营平台，负责资产风险计算与 63 个 BI 接口对接。</p>
+            <div class="tags"><span>JAVA 8</span><span>SPRING BOOT</span><span>POSTGRESQL</span><span>ELASTICSEARCH</span><span>KAFKA</span><span>REDIS</span></div>
+            <div class="pc-foot"><span class="pc-stars px"></span><span class="px">已上线</span></div>
+          </div>
+        </article>
+
+        <article class="proj-card r-legendary win">
+          <div class="pc-art" style="background-image:url('assets/cover-ai.png')">
+            <span class="pc-no px">AI-GATEWAY / 02</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-meta"><span class="rarity px">传奇 · LEGENDARY</span><span class="pc-year px">2026</span></div>
+            <h3>AI 网关<em class="px">AI GATEWAY</em></h3>
+            <p>企业级大模型接入与治理平台，负责渠道预置、License 联动与全离线部署。</p>
+            <div class="tags"><span>GO</span><span>GIN</span><span>GORM</span><span>POSTGRESQL</span><span>REDIS</span><span>DOCKER</span></div>
+            <div class="pc-foot"><span class="pc-stars px"></span><span class="px">已上线</span></div>
+          </div>
+        </article>
+
+        <a class="more-tile" href="#">
+          <img class="tile-ico" src="assets/icon-chest.png" alt="">
+          <b>全部 2 个</b>
+          <span class="px">PROJECTS IN THE VAULT</span>
+          <span class="tile-arrow px">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOURNAL ================= -->
+  <section class="section" id="journal">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="num px">02</span>LEARNING LOG · 冒险日志</p>
+          <h2><img class="h2-ico" src="assets/icon-scroll.png" alt="">今天又推进了哪一格<em class="px">/ QUEST LOG</em></h2>
+        </div>
+        <a class="link-all px" href="#">全部日志 →</a>
+      </div>
+
+      <div class="heatmap win">
+        <div class="hm-main">
+          <div class="hm-head">
+            <span class="px">记录热力图 / ACTIVITY</span>
+            <span class="px">过去 26 周</span>
+          </div>
+          <div class="hm-grid" id="hm-grid"></div>
+          <div class="hm-foot">
+            <span class="px">少</span>
+            <i class="hm-cell" data-lvl="0"></i><i class="hm-cell" data-lvl="1"></i>
+            <i class="hm-cell" data-lvl="2"></i><i class="hm-cell" data-lvl="3"></i>
+            <span class="px">多</span>
+            <span class="hm-note">每格一天，颜色越亮 EXP 越高</span>
+          </div>
+        </div>
+        <div class="hm-side">
+          <div><b class="px">2,220</b><span>总 EXP</span></div>
+          <div><b class="px">3</b><span>最长连击</span></div>
+          <div><b class="px">8</b><span>总记录</span></div>
+        </div>
+      </div>
+
+      <div class="journal-grid">
+        <aside class="chapter-panel">
+          <div class="panel win">
+            <div class="panel-title"><span class="px">存档 ENTRIES</span><span class="px">8</span></div>
+            <ul class="chapter-list">
+              <li><a class="on" href="#">2026 <b class="px">8 篇</b></a></li>
+            </ul>
+          </div>
+          <div class="panel win">
+            <div class="panel-title"><span class="px">统计 STATS</span></div>
+            <div class="mini-stats">
+              <div><b class="px">5</b><span>30 天活跃（天）</span></div>
+              <div><b class="px">1,846</b><span>累计字数</span></div>
+              <div><b class="px">0</b><span>连续记录（天）</span></div>
+              <div><b class="px">1/6</b><span>解锁成就</span></div>
+            </div>
+          </div>
+        </aside>
+
+        <ol class="timeline">
+          <li class="tl-item">
+            <span class="tl-node"></span>
+            <div class="tl-card win">
+              <div class="tl-head">
+                <div>
+                  <h4>给日志加了「概念抽取」</h4>
+                  <div class="tl-date px">2026.12.10 · THU</div>
+                </div>
+                <span class="badge done px">✓ 已完成</span>
+              </div>
+              <p>把正文里的专有名词抽出来做共现，意外发现自己在反复写「所有权」。</p>
+              <div class="tl-tags"><span>#日志引擎</span><span>#TypeScript</span><span class="xp-gain px">+120 EXP</span></div>
+            </div>
+          </li>
+
+          <li class="tl-item now">
+            <span class="tl-node"></span>
+            <div class="tl-card win">
+              <div class="tl-head">
+                <div>
+                  <h4>在 WAL 上卡了第二个晚上</h4>
+                  <div class="tl-date px">2026.12.09 · WED</div>
+                </div>
+                <span class="badge doing px">▶ 进行中</span>
+              </div>
+              <p>终于想明白 checkpoint 之后哪些日志能截断。</p>
+              <div class="tl-tags"><span>#数据库</span><span>#CMU15-445</span><span class="xp-gain px">+80 EXP</span></div>
+              <div class="tl-prog"><span class="bar"><i style="--w:70%"></i></span><em class="px">70%</em></div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <span class="tl-node"></span>
+            <div class="tl-card win">
+              <div class="tl-head">
+                <div>
+                  <h4>补完 Rustlings 的 generics 部分</h4>
+                  <div class="tl-date px">2026.12.08 · TUE</div>
+                </div>
+                <span class="badge done px">✓ 已完成</span>
+              </div>
+              <p>12 道题，错 3 道，都是 trait bound 写太宽。</p>
+              <div class="tl-tags"><span>#Rust</span><span>#练习</span><span class="xp-gain px">+60 EXP</span></div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <span class="tl-node"></span>
+            <div class="tl-card win">
+              <div class="tl-head">
+                <div>
+                  <h4>Rust 程序设计语言 · 第 5–6 章</h4>
+                  <div class="tl-date px">2026.12.02 · WED</div>
+                </div>
+                <span class="badge done px">✓ 已完成</span>
+              </div>
+              <p>用所有权和借用把之前的 JSON 解析器重写了一遍。</p>
+              <div class="tl-tags"><span>#Rust</span><span>#读书笔记</span><span class="xp-gain px">+240 EXP</span></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACHIEVEMENTS ================= -->
+  <section class="section" id="achievements">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="num px">03</span>ACHIEVEMENTS · 成就墙</p>
+          <h2><img class="h2-ico" src="assets/icon-star.png" alt="">已解锁的徽章<em class="px">/ BADGES</em></h2>
+        </div>
+        <p class="sec-desc">把学习过程里那些「熬过来了」的瞬间，做成一块可以挂起来的牌子。</p>
+      </div>
+
+      <div class="achv-row">
+        <div class="achv">
+          <div class="icon"><img src="assets/icon-scroll.png" alt=""></div>
+          <b>初次存档</b>
+          <span class="achv-hint">写下第一篇日志</span>
+          <span class="achv-state ok px">已解锁</span>
+        </div>
+        <div class="achv locked">
+          <div class="icon"><img src="assets/icon-stack.png" alt=""></div>
+          <b>十篇存档</b>
+          <span class="achv-hint">累计 10 篇日志</span>
+          <span class="achv-state px">8 / 10 篇</span>
+          <span class="achv-bar"><i style="width:80%"></i></span>
+        </div>
+        <div class="achv locked">
+          <div class="icon"><img src="assets/icon-flame.png" alt=""></div>
+          <b>七日连击</b>
+          <span class="achv-hint">连续 7 天有记录</span>
+          <span class="achv-state px">0 / 7 天</span>
+          <span class="achv-bar"><i style="width:0%"></i></span>
+        </div>
+        <div class="achv locked">
+          <div class="icon"><img src="assets/icon-calendar.png" alt=""></div>
+          <b>月度活跃</b>
+          <span class="achv-hint">30 天内活跃 15 天</span>
+          <span class="achv-state px">5 / 15 天</span>
+          <span class="achv-bar"><i style="width:33%"></i></span>
+        </div>
+        <div class="achv locked">
+          <div class="icon"><img src="assets/icon-pen.png" alt=""></div>
+          <b>文档狂人</b>
+          <span class="achv-hint">累计写满 1 万字</span>
+          <span class="achv-state px">1846 / 10000 字</span>
+          <span class="achv-bar"><i style="width:18%"></i></span>
+        </div>
+        <div class="achv locked">
+          <div class="icon"><img src="assets/icon-star.png" alt=""></div>
+          <b>开源首星</b>
+          <span class="achv-hint">任一项目拿到第一颗星</span>
+          <span class="achv-state px">0 / 1 星</span>
+          <span class="achv-bar"><i style="width:0%"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="save-point" id="about">
+  <div class="ground-strip" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="save-head">
+      <span class="save-title px">SAVE POINT</span>
+      <span class="save-sub">按 F 键继续 · 欢迎来信交换存档</span>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#"><span class="brand-mark"></span>NOVA<em>//</em>LOG</a>
+        <p>一个把项目和学习记录做成游戏存档的个人站。<br>持续更新中，欢迎来信交换存档。</p>
+      </div>
+      <div class="foot-col">
+        <h5 class="px">FIND ME</h5>
+        <a href="mailto:15142930414@163.com">Email / 15142930414@163.com</a>
+        <a href="https://github.com/Finn-mertens30" target="_blank" rel="noopener">GitHub / Finn-mertens30</a>
+      </div>
+      <div class="foot-col">
+        <h5 class="px">EXPLORE</h5>
+        <a href="#projects">项目库</a>
+        <a href="#journal">冒险日志</a>
+        <a href="#">关于 / 联系</a>
+      </div>
+      <div class="foot-col">
+        <h5 class="px">SYSTEM</h5>
+        <a href="#journal">现在在做什么</a>
+        <a href="#">本站技术栈</a>
+        <a href="#journal">全部存档</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="px">© 2026 SHA NING · NOVA//LOG</span>
+      <span class="press px">PRESS ANY KEY TO CONTINUE ▮</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // 热力图：26 周 × 7 天，按真实日志日期点亮
+  var active = ['2026-10-15', '2026-10-28', '2026-11-10', '2026-11-24',
+                '2026-12-02', '2026-12-08', '2026-12-09', '2026-12-10'];
+  var grid = document.getElementById('hm-grid');
+  if (!grid) return;
+  var today = new Date(2026, 11, 18);
+  var weeks = 26;
+  var start = new Date(today.getTime());
+  start.setDate(start.getDate() - (weeks * 7 - 1));
+  var shift = (start.getDay() + 6) % 7;
+  start.setDate(start.getDate() - shift);
+
+  function key(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  var cursor = new Date(start.getTime());
+  for (var w = 0; w < weeks + 1; w++) {
+    var col = document.createElement('div');
+    col.className = 'hm-col';
+    for (var d = 0; d < 7; d++) {
+      var cell = document.createElement('i');
+      cell.className = 'hm-cell';
+      var k = key(cursor);
+      var lvl = active.indexOf(k) > -1 ? (k === '2026-12-10' ? 3 : 2) : 0;
+      if (cursor > today) lvl = 'future';
+      cell.setAttribute('data-lvl', lvl);
+      cell.title = k;
+      col.appendChild(cell);
+      cursor.setDate(cursor.getDate() + 1);
+    }
+    grid.appendChild(col);
+  }
+
+  // 截图辅助：底部 1px 标记，便于裁剪
+  if (location.search.indexOf('shot=1') > -1) {
+    var m = document.createElement('div');
+    m.style.cssText = 'height:1px;width:100%;background:#FF00FF;font-size:0;line-height:0';
+    document.body.appendChild(m);
+  }
+})();
+</script>
+</body>
+</html>

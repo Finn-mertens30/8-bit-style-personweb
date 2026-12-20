@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN" data-page="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA//LOG — 林默的个人站 · 设计稿 v2（8-BIT）</title>
+<link rel="stylesheet" href="skin-8bit.css">
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div>
+
+<!-- ================= HUD ================= -->
+<header class="hud">
+  <div class="hud-inner">
+    <a class="brand" href="#"><span class="brand-mark"></span>NOVA<em>//</em>LOG</a>
+    <nav class="nav">
+      <a class="active" href="#">首页</a>
+      <a href="#projects">项目库</a>
+      <a href="#journal">冒险日志</a>
+      <a href="#skills">技能树</a>
+      <a href="#about">关于</a>
+    </nav>
+    <div class="hud-right">
+      <span class="status"><i class="dot"></i>ONLINE</span>
+      <span class="clock">UTC+8 / 22:14</span>
+      <a class="btn btn-ghost btn-sm" href="#">发送邀请函</a>
+      <button class="menu-btn" aria-label="打开菜单"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span><span class="num">00</span>PLAYER PROFILE · 玩家档案</p>
+      <h1>把每一行代码，<br>都存成一次<span class="hl">升级</span>。</h1>
+      <p class="lede">我是<b>林默</b>，一名在 Web 与系统之间来回横跳的全栈开发者。这里是我的存档点：正在打磨的项目、每天推进的学习日志，以及还没点亮的那部分技能树。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects"><span class="btn-ico">▶</span>进入项目库</a>
+        <a class="btn btn-ghost" href="#journal"><span class="btn-ico">▤</span>翻阅冒险日志</a>
+      </div>
+      <ul class="stat-strip">
+        <li><b>12</b><span>已上线项目</span></li>
+        <li><b>86</b><span>篇学习日志</span></li>
+        <li><b>104</b><span>天连续记录</span></li>
+        <li><b>4.2k</b><span>GitHub Stars</span></li>
+      </ul>
+      <div class="now-bar">
+        <span class="now-label"><i class="dot"></i>NOW</span>
+        <p>正在读《Rust 程序设计语言》第 6 章 · 距离通关还剩 2 关</p>
+        <span class="exp">+240 EXP</span>
+      </div>
+    </div>
+
+    <!-- character card -->
+    <aside class="char-card">
+      <div class="cc-top"><span class="mono">PLAYER CARD</span><span class="tag-live">● 在线</span></div>
+      <div class="cc-avatar">
+        <div class="avatar-frame"><img src="assets/avatar-8bit.png" alt="像素头像"></div>
+        <span class="lv">LV<span>24</span></span>
+      </div>
+      <h3 class="cc-name">林 默 <em>LIN MO</em></h3>
+      <p class="cc-class">全栈开发者 · 传奇工匠</p>
+
+      <div class="xp">
+        <div class="xp-head"><span class="mono">EXP</span><span class="mono">6,840 / 9,000</span></div>
+        <div class="xp-bar"><i style="width:76%"></i></div>
+      </div>
+
+      <div class="attrs">
+        <div class="attr"><span>前端 FRONTEND</span><b>92</b><i style="--w:92%"></i></div>
+        <div class="attr"><span>后端 BACKEND</span><b>78</b><i style="--w:78%"></i></div>
+        <div class="attr"><span>设计 DESIGN</span><b>71</b><i style="--w:71%"></i></div>
+        <div class="attr"><span>系统 SYSTEMS</span><b>60</b><i style="--w:60%"></i></div>
+      </div>
+
+      <div class="cc-equip">
+        <span class="mono">装备中 / EQUIPPED</span>
+        <div class="chips">
+          <span class="chip">TypeScript</span><span class="chip">React</span>
+          <span class="chip">Node.js</span><span class="chip">PostgreSQL</span>
+          <span class="chip hot">Rust · 学习中</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="num">01</span>PROJECTS · 项目库</p>
+        <h2>装备与作品<em>/ EQUIPMENT</em></h2>
+      </div>
+      <p class="sec-desc">从周末实验到真正上线的产品。每一件都标注了稀有度、当前状态，以及做它时踩过的坑。</p>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter on">全部<i>6</i></button>
+      <button class="filter">Web<i>3</i></button>
+      <button class="filter">工具<i>2</i></button>
+      <button class="filter">实验<i>1</i></button>
+      <button class="filter">已上线<i>3</i></button>
+    </div>
+
+    <div class="proj-grid">
+      <article class="proj-card r-legend">
+        <div class="pc-art">
+          <span>NEON-SAKURA / 001</span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-meta"><span class="rarity">传奇 · LEGENDARY</span><span class="mono">2026</span></div>
+          <h3>霓虹樱花<em>NEON SAKURA</em></h3>
+          <p>把代码片段变成可以滑动浏览的画廊，支持实时协作与主题分享。</p>
+          <div class="tags"><span>REACT</span><span>CANVAS</span><span>SUPABASE</span></div>
+          <div class="pc-foot"><span class="stars">★ 328</span><span>已上线</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card r-epic">
+        <div class="pc-art">
+          <span>QUEST-BOARD / 002</span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-meta"><span class="rarity">史诗 · EPIC</span><span class="mono">2026</span></div>
+          <h3>任务板<em>QUEST BOARD</em></h3>
+          <p>把待办清单做成 RPG 任务面板的桌面小组件，完成即掉落经验值。</p>
+          <div class="tags"><span>ELECTRON</span><span>RUST</span></div>
+          <div class="pc-progress"><i style="--w:78%"></i></div>
+          <div class="pc-foot"><span class="stars">★ 156</span><span>内测 78%</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card r-rare">
+        <div class="pc-art">
+          <span>PIXEL-KIT / 003</span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-meta"><span class="rarity">稀有 · RARE</span><span class="mono">2026</span></div>
+          <h3>像素字库<em>PIXEL KIT</em></h3>
+          <p>中文像素字体的子集化与预览工具，导出体积可以压到原来的八分之一。</p>
+          <div class="tags"><span>PYTHON</span><span>FONTTOOLS</span></div>
+          <div class="pc-foot"><span class="stars">★ 92</span><span>已上线</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card r-rare">
+        <div class="pc-art">
+          <span>LOG-ENGINE / 004</span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-meta"><span class="rarity">稀有 · RARE</span><span class="mono">2026</span></div>
+          <h3>日志引擎<em>LOG ENGINE</em></h3>
+          <p>为这个站点的学习日志而写的 Markdown 渲染器与知识图谱。</p>
+          <div class="tags"><span>TYPESCRIPT</span><span>SQLITE</span></div>
+          <div class="pc-progress"><i style="--w:45%"></i></div>
+          <div class="pc-foot"><span class="stars">★ 41</span><span>开发中 45%</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card r-common">
+        <div class="pc-art">
+          <span>TRISOLARIS / 005</span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-meta"><span class="rarity">普通 · COMMON</span><span class="mono">2025</span></div>
+          <h3>引力沙盒<em>TRISOLARIS</em></h3>
+          <p>用 WebGL 复刻的引力弹弓小游戏，物理引擎完全手写。</p>
+          <div class="tags"><span>WEBGL</span><span>GLSL</span></div>
+          <div class="pc-foot"><span class="stars">★ 23</span><span>实验</span></div>
+        </div>
+      </article>
+
+      <a class="more-tile" href="#">
+        <b>还有 7 个</b>
+        <span>PROJECTS IN THE VAULT</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNAL ================= -->
+<section class="section" id="journal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="num">02</span>LEARNING LOG · 冒险日志</p>
+        <h2>今天又推进了哪一格<em>/ QUEST LOG</em></h2>
+      </div>
+      <a class="link-all" href="#">全部日志 →</a>
+    </div>
+
+    <div class="journal-grid">
+      <aside class="chapter-panel">
+        <div class="panel">
+          <div class="panel-title"><span class="mono">章节 CHAPTERS</span><span class="mono">86</span></div>
+          <ul class="chapter-list">
+            <li><a class="on" href="#">2026 · Q4 <b>12 篇</b></a></li>
+            <li><a href="#">2026 · Q3 <b>28 篇</b></a></li>
+            <li><a href="#">2026 · Q2 <b>21 篇</b></a></li>
+            <li><a href="#">2026 · Q1 <b>25 篇</b></a></li>
+            <li><a href="#">2025 · 归档 <b>64 篇</b></a></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span class="mono">统计 STATS</span></div>
+          <div class="mini-stats">
+            <div><b>104</b><span>连续记录（天）</span></div>
+            <div><b>12.4w</b><span>累计字数</span></div>
+            <div><b>42</b><span>读完的书/课</span></div>
+            <div><b>6</b><span>解锁成就</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <ol class="timeline">
+        <li class="tl-item now">
+          <span class="tl-node"></span>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <h4>Rust 程序设计语言 · 第 5–6 章</h4>
+                <div class="tl-date">2026.12.02 · WED</div>
+              </div>
+              <span class="badge done">✓ 已完成</span>
+            </div>
+            <p>用所有权和借用把之前那个 JSON 解析器重写了一遍。编译器第一次全部通过的时候，比打 Boss 还爽。</p>
+            <div class="tl-tags"><span>#Rust</span><span>#读书笔记</span><span class="xp-gain">+240 EXP</span></div>
+          </div>
+        </li>
+
+        <li class="tl-item now">
+          <span class="tl-node"></span>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <h4>数据库内核月：B+ 树 · 第 3 周</h4>
+                <div class="tl-date">2026.11.24 · MON</div>
+              </div>
+              <span class="badge doing">▶ 进行中</span>
+            </div>
+            <p>Buffer Pool 做完了，命中率 96%。这周在啃 WAL 的崩溃恢复，已经写了两篇长笔记。</p>
+            <div class="tl-tags"><span>#数据库</span><span>#CMU15-445</span><span class="xp-gain">+120 EXP</span></div>
+            <div class="tl-prog"><span class="bar"><i style="--w:62%"></i></span><em>62%</em></div>
+          </div>
+        </li>
+
+        <li class="tl-item">
+          <span class="tl-node"></span>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <h4>《数据密集型应用系统设计》第一遍读完</h4>
+                <div class="tl-date">2026.11.10 · TUE</div>
+              </div>
+              <span class="badge done">✓ 已完成</span>
+            </div>
+            <p>八篇笔记，一万两千字。最大的收获是终于能把「一致性」讲成一句人话。</p>
+            <div class="tl-tags"><span>#分布式</span><span>#读书笔记</span><span class="xp-gain">+520 EXP</span></div>
+          </div>
+        </li>
+
+        <li class="tl-item now">
+          <span class="tl-node"></span>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <h4>用 WebGL 做一个贪吃蛇</h4>
+                <div class="tl-date">2026.10.28 · WED</div>
+              </div>
+              <span class="badge doing">▶ 进行中</span>
+            </div>
+            <p>关卡编辑器好了，蛇的皮肤支持导入像素图。目前卡在 AABB 与网格的碰撞判定上。</p>
+            <div class="tl-tags"><span>#WebGL</span><span>#小游戏</span><span class="xp-gain">+80 EXP</span></div>
+            <div class="tl-prog"><span class="bar"><i style="--w:38%"></i></span><em>38%</em></div>
+          </div>
+        </li>
+
+        <li class="tl-item">
+          <span class="tl-node"></span>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <h4>连续记录 100 天</h4>
+                <div class="tl-date">2026.10.15 · THU</div>
+              </div>
+              <span class="badge achv">✦ 成就解锁</span>
+            </div>
+            <p>从盛夏写到入冬，最长的一段连击。解锁称号「日更机器」。</p>
+            <div class="tl-tags"><span>#里程碑</span><span>#习惯</span><span class="xp-gain">+1000 EXP</span></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACHIEVEMENTS ================= -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="num">03</span>ACHIEVEMENTS · 成就墙</p>
+        <h2>已解锁的徽章<em>/ BADGES</em></h2>
+      </div>
+      <p class="sec-desc">把学习过程里那些「熬过来了」的瞬间，做成一块可以挂起来的牌子。</p>
+    </div>
+    <div class="achv-row">
+      <div class="achv"><div class="icon"><span>◆</span></div><b>百天连击</b><span>2026.10.15</span></div>
+      <div class="achv"><div class="icon"><span>★</span></div><b>开源首星</b><span>2026.08.02</span></div>
+      <div class="achv"><div class="icon"><span>⚔</span></div><b>全栈觉醒</b><span>2026.06.19</span></div>
+      <div class="achv"><div class="icon"><span>▦</span></div><b>像素控</b><span>2026.05.07</span></div>
+      <div class="achv"><div class="icon"><span>✎</span></div><b>文档狂人</b><span>2026.03.22</span></div>
+      <div class="achv"><div class="icon"><span>☾</span></div><b>夜猫子</b><span>2026.01.11</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="save-point" id="about">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#"><span class="brand-mark"></span>NOVA<em>//</em>LOG</a>
+        <p>一个把学习记录当游戏存档来做的个人站。<br>持续更新中，欢迎来信交换存档。</p>
+      </div>
+      <div class="foot-col">
+        <h5>FIND ME</h5>
+        <a href="#">GitHub / @linmo</a>
+        <a href="#">Email / hey@linmo.dev</a>
+        <a href="#">Bilibili / 林默的存档点</a>
+      </div>
+      <div class="foot-col">
+        <h5>EXPLORE</h5>
+        <a href="#projects">项目库</a>
+        <a href="#journal">冒险日志</a>
+        <a href="#skills">成就墙</a>
+      </div>
+      <div class="foot-col">
+        <h5>SYSTEM</h5>
+        <a href="#">RSS / feed.xml</a>
+        <a href="#">现在在做什么</a>
+        <a href="#">本站技术栈</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 LIN MO · 设计稿 v1 · 由 Next.js 与一点执念驱动</span>
+      <span class="press">PRESS ANY KEY TO CONTINUE ▮</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// screenshot helper: a 1px marker at the very bottom so previews can be cropped exactly
+if (location.search.indexOf('shot=1') > -1) {
+  var m = document.createElement('div');
+  m.style.cssText = 'height:1px;width:100%;background:#FF00FF;font-size:0;line-height:0';
+  document.body.appendChild(m);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# 本地临时文件（浏览器测试、截图、缓存）
+.tmp/
+.wrangler/
+node_modules/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.log

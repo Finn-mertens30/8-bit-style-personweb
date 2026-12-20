@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>沙宁 · NOVA//LOG</title>
+    <link>https://baixiaohua.top/</link>
+    <description>2026 届本科，实习半年做安全运营平台与大模型网关。Java 和 Go 都在写，习惯把部署和排障也算进开发的一部分。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 18 Dec 2026 08:43:19 GMT</lastBuildDate>
+    <atom:link href="https://baixiaohua.top/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>给日志加了「概念抽取」</title>
+      <link>https://baixiaohua.top/post.html?id=concept-extract</link>
+      <guid isPermaLink="false">https://baixiaohua.top/post.html?id=concept-extract</guid>
+      <pubDate>Thu, 10 Dec 2026 01:00:00 GMT</pubDate>
+      <description>把正文里的专有名词抽出来做共现，意外发现自己在反复写「所有权」。</description>
+    </item>
+    <item>
+      <title>在 WAL 上卡了第二个晚上</title>
+      <link>https://baixiaohua.top/post.html?id=wal-checkpoint</link>
+      <guid isPermaLink="false">https://baixiaohua.top/post.html?id=wal-checkpoint</guid>
+      <pubDate>Wed, 09 Dec 2026 01:00:00 GMT</pubDate>
+      <description>终于想明白 checkpoint 之后哪些日志能截断。</description>
+    </item>
+    <item>
+      <title>补完 Rustlings 的 generics 部分</title>
+      <link>https://baixiaohua.top/post.html?id=rustlings-generics</link>
+      <guid isPermaLink="false">https://baixiaohua.top/post.html?id=rustlings-generics</guid>
+      <pubDate>Tue, 08 Dec 2026 01:00:00 GMT</pubDate>
+      <description>12 道题，错 3 道，都是 trait bound 写太宽。</description>
+    </item>
+    <item>
+      <title>Rust 程序设计语言 · 第 5–6 章</title>
+      <link>https://baixiaohua.top/post.html?id=rust-ch5-6</link>
+      <guid isPermaLink="false">https://baixiaohua.top/post.html?id=rust-ch5-6</guid>
+      <pubDate>Wed, 02 Dec 2026 01:00:00 GMT</pubDate>
+      <description>用所有权和借用把之前的 JSON 解析器重写了一遍。</description>
+    </item>
+    <item>
+      <title>数据库内核月：B+ 树 · 第 3 周</title>
+      <link>https://baixiaohua.top/post.html?id=btree-week3</link>
+      <guid isPermaLink="false">https://baixiaohua.top/post.html?id=btree-week3</guid>
+      <pubDate>Tue, 24 Nov 2026 01:00:00 GMT</pubDate>
+      <description>Buffer Pool 做完了，命中率 96%。这周在啃 WAL 的崩溃恢复。</description>
+    </item>
+    <item>
+      <title>《数据密集型应用系统设计》第一遍读完</title>
+      <link>https://baixiaohua.top/post.html?id=ddia-first-pass</link>
+      <guid isPermaLink="false">https://baixiaohua.top/post.html?id=ddia-first-pass</guid>
+      <pubDate>Tue, 10 Nov 2026 01:00:00 GMT</pubDate>
+      <description>八篇笔记，一万两千字。最大的收获是终于能把「一致性」讲成一句人话。</description>
+    </item>
+    <item>
+      <title>用 WebGL 做一个贪吃蛇</title>
+      <link>https://baixiaohua.top/post.html?id=webgl-snake</link>
+      <guid isPermaLink="false">https://baixiaohua.top/post.html?id=webgl-snake</guid>
+      <pubDate>Wed, 28 Oct 2026 01:00:00 GMT</pubDate>
+      <description>关卡编辑器好了，蛇的皮肤支持导入像素图。卡在碰撞判定上。</description>
+    </item>
+    <item>
+      <title>连续记录 100 天</title>
+      <link>https://baixiaohua.top/post.html?id=streak-100</link>
+      <guid isPermaLink="false">https://baixiaohua.top/post.html?id=streak-100</guid>
+      <pubDate>Thu, 15 Oct 2026 01:00:00 GMT</pubDate>
+      <description>从盛夏写到入冬，最长的一段连击。解锁称号「日更机器」。</description>
+    </item>
+  </channel>
+</rss>

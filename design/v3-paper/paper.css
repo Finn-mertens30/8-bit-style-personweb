@@ -1,0 +1,105 @@
+/* ============================================================
+   V3-P 羊皮纸卡片（备选皮肤）
+   只覆盖卡面/卡片内文字颜色；背景场景、像素字体、边框素材沿用 V3。
+   ============================================================ */
+
+:root{
+  --paper:#f4e6c7;
+  --paper-hi:#fbf1d9;
+  --paper-lo:#efddb8;
+  --paper-locked:#e8d7b3;
+  --ink:#2a1c12;
+  --ink-2:#57422d;
+  --ink-dim:#7a6344;
+  --accent:#a3430f;
+  --green-ink:#1d6b3a;
+  --panel-head:#7a4a10;
+}
+
+/* ---------- 卡面：米白纸 + 细颗粒 ---------- */
+.win,
+.proj-card,
+.tl-card,
+.heatmap,
+.more-tile,
+.achv,
+.stat-strip li,
+.now-bar,
+h2{
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:url(assets/paper-grain.png),linear-gradient(180deg,var(--paper-hi),var(--paper-lo));
+  background-size:96px 96px,100% 100%;
+  background-repeat:repeat,no-repeat;
+  background-clip:padding-box;
+}
+
+.achv.locked{
+  background-image:url(assets/paper-grain.png),linear-gradient(180deg,#eddcb9,#e2cfa6);
+}
+
+h2{
+  color:var(--ink);
+  text-shadow:2px 2px 0 rgba(74,50,22,.18);
+}
+h2 em{color:#8a5a14}
+
+/* ---------- 角色卡 ---------- */
+.cc-head{background:#24180f;border-bottom-color:#000}
+.cc-name{color:var(--ink);text-shadow:2px 2px 0 rgba(74,50,22,.2)}
+.cc-name em{color:var(--ink-dim)}
+.cc-class{color:var(--ink-2)}
+.xp-head{color:var(--ink-2)}
+.xp-head .px:last-child{color:var(--accent)}
+.attr span{color:var(--ink-2)}
+.attr b{color:var(--ink)}
+.cc-equip{border-top-color:rgba(74,50,22,.35)}
+.equip-label{color:var(--ink-dim)}
+.chips span{background:#e6d2a7;color:var(--ink-2);border-color:#2a1c12;box-shadow:2px 2px 0 rgba(74,50,22,.35)}
+.chips .hot{background:var(--yellow);color:#000}
+
+/* ---------- 项目卡 ---------- */
+.pc-year{color:var(--ink-dim)}
+.pc-body h3{color:var(--ink)}
+.pc-body h3 em{color:var(--ink-dim)}
+.pc-body p{color:var(--ink-2)}
+.tags span{background:#e6d2a7;color:var(--ink-2);border-color:#2a1c12}
+.pc-foot{color:var(--ink-dim)}
+
+/* ---------- 日志 / 侧栏 ---------- */
+.panel-title{color:var(--panel-head);border-bottom-color:#2a1c12}
+.chapter-list a{color:var(--ink-2)}
+.mini-stats div{background:#e6d2a7;border-color:#2a1c12}
+.mini-stats b{color:var(--accent);text-shadow:none}
+.mini-stats span{color:var(--ink-2)}
+
+.hm-head{color:var(--ink-2)}
+.hm-foot{color:var(--ink-2)}
+.hm-note{color:var(--ink-dim)}
+.hm-cell{background:#e7d4ab;border-color:#c9b284}
+.hm-side b{color:var(--accent);text-shadow:none}
+.hm-side span{color:var(--ink-2)}
+
+.tl-date{color:var(--ink-dim)}
+.tl-card p{color:var(--ink-2)}
+.tl-tags span{color:var(--ink-2)}
+.tl-tags .xp-gain{color:var(--accent);text-shadow:none}
+.tl-prog em{color:var(--accent)}
+
+/* ---------- 成就 ---------- */
+.achv b{color:var(--ink)}
+.achv-hint{color:var(--ink-2)}
+.achv-state{color:var(--ink-2)}
+.achv-state.ok{color:var(--green-ink)}
+.achv.locked b{color:var(--ink-dim)}
+
+/* ---------- 空道具槽 ---------- */
+.more-tile b{color:var(--ink);text-shadow:1px 1px 0 rgba(255,255,255,.6)}
+.more-tile .px{color:var(--ink-dim)}
+.tile-arrow{color:var(--accent)}
+
+/* ---------- 首页小卡 / NOW ---------- */
+.stat-strip b{color:var(--accent);text-shadow:none}
+.stat-strip span{color:var(--ink-2)}
+.now-bar p{color:var(--ink)}
+.now-label{color:var(--green-ink)}

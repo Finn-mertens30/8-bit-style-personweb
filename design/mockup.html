@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="zh-CN" data-page="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA//LOG — 林默的个人站 · 设计稿 v1</title>
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --bg:#060911;
+  --bg-2:#0A1120;
+  --surface:#0E1626;
+  --surface-2:#121C31;
+  --line:rgba(122,168,255,.14);
+  --line-2:rgba(122,168,255,.26);
+  --text:#E8EEFF;
+  --muted:#8B9AB8;
+  --dim:#5B6A88;
+  --cyan:#35E7FF;
+  --cyan-deep:#0FB6D6;
+  --violet:#8B5CF6;
+  --pink:#FF5C9E;
+  --gold:#FFC857;
+  --green:#4ADE9B;
+  --sans:'Noto Sans SC','MiSans','Microsoft YaHei UI','Segoe UI',sans-serif;
+  --mono:'Cascadia Mono','Cascadia Code',Consolas,'Courier New',monospace;
+  --r:3px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:rgba(53,231,255,.28);color:#fff}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* ============================================================
+   BACKGROUND LAYERS
+   ============================================================ */
+.bg{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 620px at 8% -10%, rgba(53,231,255,.13), transparent 62%),
+  radial-gradient(760px 680px at 96% 4%, rgba(139,92,246,.16), transparent 64%),
+  radial-gradient(760px 520px at 46% 108%, rgba(255,92,158,.09), transparent 62%),
+  var(--bg);}
+.bg::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(122,168,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(122,168,255,.055) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 78% 55% at 50% 0%,#000 8%,transparent 72%);
+          mask-image:radial-gradient(ellipse 78% 55% at 50% 0%,#000 8%,transparent 72%);
+}
+.bg::after{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(180,205,255,.028) 0 1px,transparent 1px 3px);
+  pointer-events:none;
+}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:
+  radial-gradient(1200px 800px at 50% 50%,transparent 40%,rgba(0,0,0,.55) 100%);}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.section{position:relative;padding:88px 0}
+.section + .section{padding-top:20px}
+
+/* ============================================================
+   HEADER / HUD BAR
+   ============================================================ */
+.hud{
+  position:sticky;top:0;z-index:50;
+  background:rgba(6,10,18,.74);
+  border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+          backdrop-filter:blur(16px) saturate(140%);
+}
+.hud::before{content:"";position:absolute;left:0;top:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(53,231,255,.55),rgba(139,92,246,.5),transparent)}
+.hud-inner{max-width:1240px;margin:0 auto;padding:0 40px;height:66px;display:flex;align-items:center;gap:34px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:15px;
+  font-weight:700;letter-spacing:.12em;color:#fff;white-space:nowrap}
+.brand-mark{width:9px;height:9px;background:var(--cyan);transform:rotate(45deg);
+  box-shadow:0 0 14px var(--cyan);display:inline-block}
+.brand em{font-style:normal;color:var(--cyan)}
+.nav{display:flex;gap:2px;margin-left:6px}
+.nav a{position:relative;padding:9px 13px;font-size:13.5px;color:var(--muted);transition:.18s;border-radius:2px}
+.nav a:hover{color:#fff;background:rgba(122,168,255,.06)}
+.nav a.active{color:#fff}
+.nav a.active::before{content:"";position:absolute;left:13px;right:13px;bottom:1px;height:2px;
+  background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.hud-right{margin-left:auto;display:flex;align-items:center;gap:20px}
+.status{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.18em;color:var(--green)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);
+  animation:pulse 2.4s infinite;flex:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.clock{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim)}
+.menu-btn{display:none;width:38px;height:34px;flex-direction:column;justify-content:center;align-items:center;
+  gap:4px;border:1px solid var(--line-2);background:rgba(255,255,255,.02);cursor:pointer;border-radius:2px}
+.menu-btn i{display:block;width:15px;height:1.5px;background:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;font-family:var(--sans);
+  font-size:13.5px;font-weight:700;letter-spacing:.04em;border:0;border-radius:var(--r);
+  cursor:pointer;transition:transform .16s,box-shadow .16s,border-color .16s,color .16s}
+.btn-sm{padding:8px 15px;font-size:12px;letter-spacing:.06em}
+.btn-primary{background:linear-gradient(180deg,#4DF1FF,#0FB6D6);color:#02121A;
+  box-shadow:0 4px 0 #0A6A80,0 0 34px -6px rgba(53,231,255,.55)}
+.btn-primary:hover{transform:translateY(2px);box-shadow:0 2px 0 #0A6A80,0 0 44px -4px rgba(53,231,255,.8)}
+.btn-primary:active{transform:translateY(4px);box-shadow:0 0 0 #0A6A80}
+.btn-ghost{border:1px solid var(--line-2);background:rgba(255,255,255,.02);color:var(--text)}
+.btn-ghost:hover{border-color:rgba(53,231,255,.6);color:#fff;
+  box-shadow:inset 0 0 30px rgba(53,231,255,.12),0 0 26px -10px rgba(53,231,255,.5)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;padding:74px 0 30px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 396px;gap:72px;align-items:start}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+.eyebrow .num{color:var(--dim)}
+.eyebrow-line{width:26px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent);flex:none}
+h1{font-size:58px;line-height:1.14;font-weight:900;letter-spacing:-.015em;margin:22px 0 0}
+h1 .hl{position:relative;color:#fff;
+  background:linear-gradient(100deg,#8FF3FF,#35E7FF 40%,#8B5CF6 96%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1 .hl::after{content:"";position:absolute;left:2px;right:2px;bottom:-6px;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(53,231,255,.9),transparent);filter:blur(.4px)}
+.lede{margin-top:26px;max-width:520px;font-size:15px;line-height:1.95;color:var(--muted)}
+.lede b{color:#fff;font-weight:700}
+.cta-row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn-ico{font-size:11px;opacity:.85}
+.stat-strip{display:flex;gap:0;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+  list-style:none;flex-wrap:wrap}
+.stat-strip li{flex:1;min-width:120px;padding-right:18px;position:relative}
+.stat-strip li + li{padding-left:22px}
+.stat-strip li + li::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;
+  background:linear-gradient(180deg,transparent,var(--line-2),transparent)}
+.stat-strip b{display:block;font-family:var(--mono);font-size:26px;font-weight:700;color:#fff;
+  letter-spacing:-.02em;line-height:1.1}
+.stat-strip span{font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+.now-bar{display:flex;align-items:center;gap:14px;margin-top:28px;padding:12px 16px;max-width:540px;
+  border:1px solid var(--line);border-left:2px solid var(--cyan);
+  background:linear-gradient(90deg,rgba(53,231,255,.08),rgba(53,231,255,0) 65%)}
+.now-bar .now-label{display:flex;align-items:center;gap:8px;flex:none;font-family:var(--mono);
+  font-size:9.5px;letter-spacing:.18em;color:var(--cyan)}
+.now-bar p{font-size:12.5px;line-height:1.55;color:#C7D4EE}
+.now-bar .exp{margin-left:auto;flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  color:var(--gold)}
+
+/* ---- character card ---- */
+.char-card{position:relative;padding:20px 22px 18px;border-radius:var(--r);
+  background:linear-gradient(180deg,rgba(19,29,48,.96),rgba(9,14,25,.98));
+  border:1px solid rgba(122,168,255,.22);
+  box-shadow:0 40px 90px -50px #000,inset 0 1px 0 rgba(255,255,255,.06),0 0 60px -30px rgba(53,231,255,.5)}
+.char-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;--c:rgba(53,231,255,.75);
+  background-image:
+    linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),
+    linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),
+    linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),
+    linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c));
+  background-repeat:no-repeat;
+  background-size:16px 1px,1px 16px,16px 1px,1px 16px,16px 1px,1px 16px,16px 1px,1px 16px;
+  background-position:top -1px left -1px,top -1px left -1px,
+                      top -1px right -1px,top -1px right -1px,
+                      bottom -1px left -1px,bottom -1px left -1px,
+                      bottom -1px right -1px,bottom -1px right -1px;
+}
+.cc-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;
+  border-bottom:1px dashed rgba(122,168,255,.16)}
+.tag-live{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--green)}
+.cc-avatar{position:relative;width:150px;height:150px;margin:22px auto 16px}
+.avatar-frame{position:absolute;inset:0;overflow:hidden;border-radius:2px;
+  background:#080E1A;border:1px solid rgba(53,231,255,.4);
+  box-shadow:0 0 40px -12px rgba(53,231,255,.6),inset 0 0 40px rgba(53,231,255,.08)}
+.avatar-frame img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;
+  filter:saturate(1.08) contrast(1.04)}
+.avatar-frame::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 4px)}
+.lv{position:absolute;right:-12px;bottom:-10px;display:flex;align-items:baseline;gap:3px;
+  padding:5px 10px;background:#0A1120;border:1px solid rgba(53,231,255,.5);
+  font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--cyan);
+  box-shadow:0 0 22px -6px rgba(53,231,255,.8)}
+.lv span{font-size:15px;font-weight:700;color:#fff}
+.cc-name{text-align:center;font-size:22px;font-weight:900;letter-spacing:.06em}
+.cc-name em{display:inline-block;margin-left:8px;font-family:var(--mono);font-style:normal;
+  font-size:10px;letter-spacing:.18em;color:var(--dim);vertical-align:2px}
+.cc-class{text-align:center;font-size:12px;color:var(--muted);margin-top:5px;letter-spacing:.04em}
+.xp{margin-top:20px}
+.xp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.xp-head .mono:last-child{color:var(--cyan)}
+.xp-bar{height:9px;background:rgba(122,168,255,.1);border:1px solid rgba(122,168,255,.16);
+  padding:2px;border-radius:1px}
+.xp-bar i{display:block;height:100%;
+  background:linear-gradient(90deg,#0FB6D6,#35E7FF 70%,#B8FBFF);
+  box-shadow:0 0 14px rgba(53,231,255,.85);position:relative;
+  -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px);
+          mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px)}
+.attrs{margin-top:20px;display:grid;gap:11px}
+.attr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.attr span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim)}
+.attr b{font-family:var(--mono);font-size:11px;color:#DCE6FF;letter-spacing:.04em}
+.attr i{grid-column:1 / -1;display:block;height:3px;background:rgba(122,168,255,.12);position:relative}
+.attr i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);
+  background:linear-gradient(90deg,rgba(53,231,255,.55),var(--cyan));
+  box-shadow:0 0 10px rgba(53,231,255,.55)}
+.attr:nth-child(2) i::after{background:linear-gradient(90deg,rgba(139,92,246,.55),#A78BFA);
+  box-shadow:0 0 10px rgba(139,92,246,.6)}
+.attr:nth-child(3) i::after{background:linear-gradient(90deg,rgba(255,92,158,.55),var(--pink));
+  box-shadow:0 0 10px rgba(255,92,158,.55)}
+.attr:nth-child(4) i::after{background:linear-gradient(90deg,rgba(255,200,87,.5),var(--gold));
+  box-shadow:0 0 10px rgba(255,200,87,.5)}
+.cc-equip{margin-top:20px;padding-top:16px;border-top:1px dashed rgba(122,168,255,.16)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;padding:4px 8px;color:#C9D6F5;
+  border:1px solid rgba(122,168,255,.2);background:rgba(122,168,255,.06)}
+.chip.hot{border-color:rgba(255,200,87,.4);color:var(--gold);background:rgba(255,200,87,.08)}
+
+/* ============================================================
+   SECTION HEAD
+   ============================================================ */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;
+  padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:34px}
+.sec-head h2{font-size:36px;font-weight:900;letter-spacing:-.01em;margin-top:14px;line-height:1.2}
+.sec-head h2 em{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.2em;
+  color:var(--dim);margin-left:12px;vertical-align:6px;font-weight:400}
+.sec-desc{max-width:400px;font-size:13px;line-height:1.85;color:var(--muted);text-align:right}
+.link-all{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.16em;color:var(--cyan)}
+.link-all:hover{color:#fff}
+
+/* ============================================================
+   PROJECTS
+   ============================================================ */
+.filter-row{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
+.filter{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;padding:7px 13px;
+  border:1px solid var(--line);color:var(--muted);cursor:pointer;background:transparent;transition:.18s}
+.filter:hover{border-color:var(--line-2);color:#fff}
+.filter.on{color:#02121A;background:var(--cyan);border-color:var(--cyan);font-weight:700;
+  box-shadow:0 0 24px -6px rgba(53,231,255,.8)}
+.filter i{opacity:.55;font-style:normal;margin-left:5px}
+
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj-card{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(180deg,#101A2C,#0A1120);
+  border:1px solid var(--line);transition:transform .22s,border-color .22s,box-shadow .22s}
+.proj-card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:4;
+  background:linear-gradient(90deg,transparent,rgba(53,231,255,.5),transparent);opacity:0;transition:.22s}
+.proj-card:hover{transform:translateY(-6px);border-color:rgba(53,231,255,.4);
+  box-shadow:0 30px 70px -34px #000,0 0 44px -14px rgba(53,231,255,.4)}
+.proj-card:hover::before{opacity:1}
+.pc-art{position:relative;height:156px;overflow:hidden;background:#0A1224;
+  border-bottom:1px solid var(--line)}
+.art-svg{position:absolute;inset:0;width:100%;height:100%;display:block;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.proj-card:hover .art-svg{transform:scale(1.04)}
+.pc-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(9,15,28,.92))}
+.pc-art span{position:absolute;left:16px;bottom:12px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.2em;color:rgba(226,236,255,.75);z-index:2}
+.pc-body{padding:16px 18px 15px;display:flex;flex-direction:column;flex:1}
+.pc-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rarity{font-family:var(--mono);font-size:9px;letter-spacing:.16em;padding:3px 7px;border:1px solid}
+.pc-body h3{font-size:17px;font-weight:800;margin-top:11px;letter-spacing:.01em}
+.pc-body h3 em{font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.12em;
+  color:var(--dim);margin-left:7px;font-weight:400}
+.pc-body p{font-size:12.5px;line-height:1.75;color:var(--muted);margin-top:8px;flex:1}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px}
+.tags span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:3px 7px;
+  color:#A9B8D8;border:1px solid rgba(122,168,255,.16);background:rgba(122,168,255,.05)}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:15px;
+  padding-top:12px;border-top:1px solid rgba(122,168,255,.1);font-family:var(--mono);
+  font-size:10px;letter-spacing:.1em;color:var(--dim)}
+.stars{color:var(--gold)}
+.pc-progress{height:3px;background:rgba(122,168,255,.12);margin-top:12px;position:relative}
+.pc-progress i{position:absolute;inset:0 auto 0 0;width:var(--w);
+  background:linear-gradient(90deg,#8B5CF6,var(--cyan));box-shadow:0 0 10px rgba(53,231,255,.6)}
+
+.r-legend .rarity{color:var(--gold);border-color:rgba(255,200,87,.45);background:rgba(255,200,87,.09)}
+.r-epic .rarity{color:#B79CFF;border-color:rgba(139,92,246,.45);background:rgba(139,92,246,.1)}
+.r-rare .rarity{color:var(--cyan);border-color:rgba(53,231,255,.4);background:rgba(53,231,255,.08)}
+.r-common .rarity{color:#9FB0CE;border-color:rgba(159,176,206,.3);background:rgba(159,176,206,.06)}
+
+.more-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:10px;padding:24px;border:1px dashed rgba(122,168,255,.24);border-radius:var(--r);
+  background:
+    linear-gradient(140deg,rgba(122,168,255,.06),transparent 62%),
+    radial-gradient(rgba(53,231,255,.14) 1px,transparent 1px) 0 0/18px 18px;
+  transition:.22s;min-height:150px}
+.more-tile:hover{border-color:rgba(53,231,255,.5);
+  background:
+    linear-gradient(140deg,rgba(53,231,255,.09),transparent 62%),
+    radial-gradient(rgba(53,231,255,.2) 1px,transparent 1px) 0 0/18px 18px}
+.more-tile b{font-size:20px;font-weight:900;letter-spacing:.02em}
+.more-tile span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.more-tile .arrow{font-size:22px;color:var(--cyan);margin-top:4px;transition:.22s}
+.more-tile:hover .arrow{transform:translateX(6px)}
+
+/* ============================================================
+   JOURNAL
+   ============================================================ */
+.journal-grid{display:grid;grid-template-columns:296px minmax(0,1fr);gap:44px}
+.chapter-panel{position:sticky;top:96px;align-self:start}
+.panel{border:1px solid var(--line);background:linear-gradient(180deg,rgba(18,28,48,.7),rgba(10,16,28,.7));
+  padding:18px}
+.panel + .panel{margin-top:16px}
+.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.chapter-list{list-style:none;display:grid;gap:2px}
+.chapter-list a{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;
+  font-size:12.5px;color:var(--muted);border-left:2px solid transparent;transition:.16s}
+.chapter-list a:hover{background:rgba(122,168,255,.06);color:#fff}
+.chapter-list a.on{color:#fff;border-left-color:var(--cyan);background:linear-gradient(90deg,rgba(53,231,255,.12),transparent)}
+.chapter-list a b{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim)}
+.chapter-list a.on b{color:var(--cyan)}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.mini-stats div{background:#0B1220;padding:13px 12px}
+.mini-stats b{display:block;font-family:var(--mono);font-size:19px;color:#fff;letter-spacing:-.02em}
+.mini-stats span{font-size:10.5px;color:var(--dim)}
+
+.timeline{list-style:none;position:relative;padding-left:22px}
+.timeline::before{content:"";position:absolute;left:4px;top:10px;bottom:26px;width:1px;
+  background:linear-gradient(180deg,rgba(53,231,255,.7),rgba(139,92,246,.45) 45%,rgba(255,92,158,.25) 75%,transparent)}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-node{position:absolute;left:-22px;top:18px;width:9px;height:9px;background:#060911;
+  border:1px solid var(--cyan);transform:rotate(45deg);box-shadow:0 0 14px rgba(53,231,255,.65)}
+.tl-item.now .tl-node{background:var(--cyan);box-shadow:0 0 18px var(--cyan);animation:pulse 2s infinite}
+.tl-card{position:relative;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,rgba(16,26,44,.92),rgba(10,16,28,.92));transition:.2s}
+.tl-card:hover{border-color:rgba(53,231,255,.32);transform:translateX(3px);
+  box-shadow:0 20px 50px -30px #000,0 0 30px -18px rgba(53,231,255,.6)}
+.tl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.tl-head h4{font-size:15px;font-weight:800;line-height:1.5;letter-spacing:.01em}
+.tl-date{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim);margin-top:6px}
+.tl-card p{font-size:12.5px;line-height:1.8;color:var(--muted);margin-top:9px}
+.badge{flex:none;display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;
+  letter-spacing:.14em;padding:4px 8px;border:1px solid;white-space:nowrap}
+.badge.done{color:var(--green);border-color:rgba(74,222,155,.4);background:rgba(74,222,155,.08)}
+.badge.doing{color:var(--gold);border-color:rgba(255,200,87,.4);background:rgba(255,200,87,.08)}
+.badge.achv{color:#B79CFF;border-color:rgba(139,92,246,.45);background:rgba(139,92,246,.1)}
+.tl-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tl-tags span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#93A5C7}
+.xp-gain{margin-left:auto;color:var(--cyan) !important;text-shadow:0 0 14px rgba(53,231,255,.7)}
+.tl-prog{display:flex;align-items:center;gap:10px;margin-top:11px}
+.tl-prog .bar{flex:1;height:3px;background:rgba(122,168,255,.14);position:relative}
+.tl-prog .bar i{position:absolute;inset:0 auto 0 0;width:var(--w);
+  background:linear-gradient(90deg,rgba(255,200,87,.7),var(--gold));box-shadow:0 0 10px rgba(255,200,87,.6)}
+.tl-prog em{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--gold);letter-spacing:.06em}
+
+/* ============================================================
+   ACHIEVEMENTS
+   ============================================================ */
+.achv-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.achv{position:relative;padding:18px 14px 16px;text-align:center;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(18,28,48,.6),rgba(9,14,24,.6));transition:.2s;overflow:hidden}
+.achv::before{content:"";position:absolute;inset:0;opacity:0;transition:.2s;
+  background:radial-gradient(circle at 50% 0%,rgba(255,200,87,.16),transparent 70%)}
+.achv:hover{border-color:rgba(255,200,87,.4);transform:translateY(-4px)}
+.achv:hover::before{opacity:1}
+.achv .icon{width:42px;height:42px;margin:0 auto 12px;display:grid;place-items:center;
+  border:1px solid rgba(255,200,87,.35);color:var(--gold);font-family:var(--mono);font-size:15px;
+  transform:rotate(45deg);background:rgba(255,200,87,.06);box-shadow:0 0 26px -10px rgba(255,200,87,.8)}
+.achv .icon > *{transform:rotate(-45deg)}
+.achv b{display:block;font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.achv span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--dim);margin-top:5px}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.save-point{margin-top:76px;border-top:1px solid var(--line);position:relative;
+  background:linear-gradient(180deg,rgba(10,17,32,.6),rgba(6,9,17,1))}
+.save-point::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(53,231,255,.6),rgba(139,92,246,.5),transparent)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding:56px 0 40px}
+.foot-brand .brand{font-size:13px;margin-bottom:16px}
+.foot-brand p{font-size:12.5px;line-height:1.9;color:var(--dim);max-width:270px}
+.foot-col h5{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--dim);margin-bottom:14px}
+.foot-col a{display:block;font-size:12.5px;color:var(--muted);padding:5px 0;transition:.16s}
+.foot-col a:hover{color:var(--cyan);transform:translateX(3px)}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:18px 0 26px;border-top:1px solid rgba(122,168,255,.1);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--dim)}
+.press{color:var(--cyan);animation:blink 1.6s steps(1) infinite}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .char-card{max-width:100%}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .achv-row{grid-template-columns:repeat(3,1fr)}
+  .journal-grid{grid-template-columns:1fr;gap:26px}
+  .chapter-panel{position:static}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .sec-desc{text-align:left}
+}
+@media (max-width:760px){
+  .wrap,.hud-inner{padding-left:20px;padding-right:20px}
+  .nav,.clock,.status{display:none}
+  .menu-btn{display:flex}
+  .hud-inner{height:58px;gap:12px}
+  h1{font-size:36px;line-height:1.22}
+  .lede{font-size:14px}
+  .section{padding:56px 0}
+  .sec-head h2{font-size:27px}
+  .proj-grid{grid-template-columns:1fr}
+  .stat-strip{margin-top:32px}
+  .stat-strip li{min-width:50%;margin-bottom:14px}
+  .now-bar{max-width:100%;flex-wrap:wrap;gap:8px 12px}
+  .now-bar .exp{margin-left:0}
+  .achv-row{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:28px;padding:40px 0 28px}
+  .tl-card{padding:14px}
+  .btn{padding:12px 18px}
+  .cta-row .btn{flex:1;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div>
+
+<!-- ================= HUD ================= -->
+<header class="hud">
+  <div class="hud-inner">
+    <a class="brand" href="#"><span class="brand-mark"></span>NOVA<em>//</em>LOG</a>
+    <nav class="nav">
+      <a class="active" href="#">首页</a>
+      <a href="#projects">项目库</a>
+      <a href="#journal">冒险日志</a>
+      <a href="#skills">技能树</a>
+      <a href="#about">关于</a>
+    </nav>
+    <div class="hud-right">
+      <span class="status"><i class="dot"></i>ONLINE</span>
+      <span class="clock">UTC+8 / 22:14</span>
+      <a class="btn btn-ghost btn-sm" href="#">发送邀请函</a>
+      <button class="menu-btn" aria-label="打开菜单"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span><span class="num">00</span>PLAYER PROFILE · 玩家档案</p>
+      <h1>把每一行代码，<br>都存成一次<span class="hl">升级</span>。</h1>
+      <p class="lede">我是<b>林默</b>，一名在 Web 与系统之间来回横跳的全栈开发者。这里是我的存档点：正在打磨的项目、每天推进的学习日志，以及还没点亮的那部分技能树。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects"><span class="btn-ico">▶</span>进入项目库</a>
+        <a class="btn btn-ghost" href="#journal"><span class="btn-ico">▤</span>翻阅冒险日志</a>
+      </div>
+      <ul class="stat-strip">
+        <li><b>12</b><span>已上线项目</span></li>
+        <li><b>86</b><span>篇学习日志</span></li>
+        <li><b>104</b><span>天连续记录</span></li>
+        <li><b>4.2k</b><span>GitHub Stars</span></li>
+      </ul>
+      <div class="now-bar">
+        <span class="now-label"><i class="dot"></i>NOW</span>
+        <p>正在读《Rust 程序设计语言》第 6 章 · 距离通关还剩 2 关</p>
+        <span class="exp">+240 EXP</span>
+      </div>
+    </div>
+
+    <!-- character card -->
+    <aside class="char-card">
+      <div class="cc-top"><span class="mono">PLAYER CARD</span><span class="tag-live">● 在线</span></div>
+      <div class="cc-avatar">
+        <div class="avatar-frame"><img src="assets/avatar-pixel.png" alt="像素头像"></div>
+        <span class="lv">LV<span>24</span></span>
+      </div>
+      <h3 class="cc-name">林 默 <em>LIN MO</em></h3>
+      <p class="cc-class">全栈开发者 · 传奇工匠</p>
+
+      <div class="xp">
+        <div class="xp-head"><span class="mono">EXP</span><span class="mono">6,840 / 9,000</span></div>
+        <div class="xp-bar"><i style="width:76%"></i></div>
+      </div>
+
+      <div class="attrs">
+        <div class="attr"><span>前端 FRONTEND</span><b>92</b><i style="--w:92%"></i></div>
+        <div class="attr"><span>后端 BACKEND</span><b>78</b><i style="--w:78%"></i></div>
+        <div class="attr"><span>设计 DESIGN</span><b>71</b><i style="--w:71%"></i></div>
+        <div class="attr"><span>系统 SYSTEMS</span><b>60</b><i style="--w:60%"></i></div>
+      </div>
+
+      <div class="cc-equip">
+        <span class="mono">装备中 / EQUIPPED</span>
+        <div class="chips">
+          <span class="chip">TypeScript</span><span class="chip">React</span>
+          <span class="chip">Node.js</span><span class="chip">PostgreSQL</span>
+          <span class="chip hot">Rust · 学习中</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="num">01</span>PROJECTS · 项目库</p>
+        <h2>装备与作品<em>/ EQUIPMENT</em></h2>
+      </div>
+      <p class="sec-desc">从周末实验到真正上线的产品。每一件都标注了稀有度、当前状态，以及做它时踩过的坑。</p>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter on">全部<i>6</i></button>
+      <button class="filter">Web<i>3</i></button>
+      <button class="filter">工具<i>2</i></button>
+      <button class="filter">实验<i>1</i></button>
+      <button class="filter">已上线<i>3</i></button>
+    </div>
+
+    <div class="proj-grid">
+      <article class="proj-card r-legend">
+        <div class="pc-art">
+          <svg class="art-svg" viewBox="0 0 400 156" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="a1bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#241033"/><stop offset="1" stop-color="#0A1224"/>
+              </linearGradient>
+              <radialGradient id="a1p" cx="26%" cy="44%" r="62%">
+                <stop offset="0" stop-color="#FF5C9E" stop-opacity=".46"/>
+                <stop offset="1" stop-color="#FF5C9E" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="a1c" cx="84%" cy="74%" r="58%">
+                <stop offset="0" stop-color="#35E7FF" stop-opacity=".3"/>
+                <stop offset="1" stop-color="#35E7FF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="156" fill="url(#a1bg)"/>
+            <rect width="400" height="156" fill="url(#a1p)"/>
+            <rect width="400" height="156" fill="url(#a1c)"/>
+            <g stroke="#9DBBFF" stroke-opacity=".09">
+              <path d="M0 32H400M0 64H400M0 96H400M0 128H400M48 0V156M112 0V156M176 0V156M240 0V156M304 0V156M368 0V156"/>
+            </g>
+            <g fill="none" stroke="#FF5C9E" stroke-opacity=".45" transform="translate(300 60)">
+              <circle r="70" stroke-dasharray="2 8"/><circle r="48" stroke-opacity=".7"/><circle r="28"/>
+            </g>
+            <g transform="translate(300 60) scale(1.5)" fill="#FF8FBE" opacity=".9">
+              <ellipse rx="5" ry="13" transform="rotate(0)"/>
+              <ellipse rx="5" ry="13" transform="rotate(72)"/>
+              <ellipse rx="5" ry="13" transform="rotate(144)"/>
+              <ellipse rx="5" ry="13" transform="rotate(216)"/>
+              <ellipse rx="5" ry="13" transform="rotate(288)"/>
+              <circle r="3.4" fill="#B8FBFF"/>
+            </g>
+            <g fill="#35E7FF">
+              <rect x="86" y="50" width="5" height="5" opacity=".85"/>
+              <rect x="122" y="98" width="3" height="3" opacity=".55"/>
+              <rect x="66" y="114" width="4" height="4" opacity=".4"/>
+              <rect x="188" y="34" width="3" height="3" opacity=".45"/>
+            </g>
+            <text x="386" y="142" text-anchor="end" font-family="Cascadia Mono,Consolas,monospace"
+                  font-size="116" font-weight="700" fill="#FFF" opacity=".045">01</text>
+          </svg>
+          <span>NEON-SAKURA / 001</span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-meta"><span class="rarity">传奇 · LEGENDARY</span><span class="mono">2026</span></div>
+          <h3>霓虹樱花<em>NEON SAKURA</em></h3>
+          <p>把代码片段变成可以滑动浏览的画廊，支持实时协作与主题分享。</p>
+          <div class="tags"><span>REACT</span><span>CANVAS</span><span>SUPABASE</span></div>
+          <div class="pc-foot"><span class="stars">★ 328</span><span>已上线</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card r-epic">
+        <div class="pc-art">
+          <svg class="art-svg" viewBox="0 0 400 156" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="a2bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#22190C"/><stop offset="1" stop-color="#0B1020"/>
+              </linearGradient>
+              <radialGradient id="a2g" cx="72%" cy="26%" r="62%">
+                <stop offset="0" stop-color="#FFC857" stop-opacity=".26"/>
+                <stop offset="1" stop-color="#FFC857" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="156" fill="url(#a2bg)"/>
+            <rect width="400" height="156" fill="url(#a2g)"/>
+            <g stroke="#FFC857" stroke-opacity=".08">
+              <path d="M0 26H400M0 52H400M0 78H400M0 104H400M0 130H400M0 0V156M64 0V156M128 0V156M192 0V156M256 0V156M320 0V156"/>
+            </g>
+            <g transform="translate(250 84)">
+              <g transform="rotate(-9) translate(-14 6)"><rect x="-66" y="-32" width="130" height="64" fill="#0B1120" stroke="#FFC857" stroke-opacity=".2"/></g>
+              <g transform="rotate(-4) translate(-8 2)"><rect x="-58" y="-26" width="130" height="64" fill="#101A2D" stroke="#FFC857" stroke-opacity=".38"/></g>
+              <g>
+                <rect x="-50" y="-20" width="130" height="64" fill="#16223A" stroke="#FFC857" stroke-opacity=".8"/>
+                <rect x="-50" y="-20" width="130" height="13" fill="#FFC857" fill-opacity=".12"/>
+                <rect x="-40" y="2" width="10" height="10" fill="none" stroke="#FFC857" stroke-opacity=".65"/>
+                <path d="M-38 7 l3 3 6 -7" fill="none" stroke="#FFC857" stroke-width="2"/>
+                <rect x="-22" y="4" width="56" height="5" fill="#E8EEFF" fill-opacity=".32"/>
+                <rect x="-40" y="24" width="10" height="10" fill="none" stroke="#FFC857" stroke-opacity=".28"/>
+                <rect x="-22" y="26" width="36" height="5" fill="#E8EEFF" fill-opacity=".14"/>
+                <rect x="-22" y="36" width="48" height="3" fill="#35E7FF" fill-opacity=".5"/>
+              </g>
+            </g>
+            <text x="386" y="142" text-anchor="end" font-family="Cascadia Mono,Consolas,monospace"
+                  font-size="116" font-weight="700" fill="#FFF" opacity=".045">02</text>
+          </svg>
+          <span>QUEST-BOARD / 002</span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-meta"><span class="rarity">史诗 · EPIC</span><span class="mono">2026</span></div>
+          <h3>任务板<em>QUEST BOARD</em></h3>
+          <p>把待办清单做成 RPG 任务面板的桌面小组件，完成即掉落经验值。</p>
+          <div class="tags"><span>ELECTRON</span><span>RUST</span></div>
+          <div class="pc-progress"><i style="--w:78%"></i></div>
+          <div class="pc-foot"><span class="stars">★ 156</span><span>内测 78%</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card r-rare">
+        <div class="pc-art">
+          <svg class="art-svg" viewBox="0 0 400 156" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="a3bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#161038"/><stop offset="1" stop-color="#0A101E"/>
+              </linearGradient>
+              <radialGradient id="a3g" cx="34%" cy="66%" r="60%">
+                <stop offset="0" stop-color="#8B5CF6" stop-opacity=".38"/>
+                <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="156" fill="url(#a3bg)"/>
+            <rect width="400" height="156" fill="url(#a3g)"/>
+            <g stroke="#A78BFA" stroke-opacity=".1">
+              <path d="M0 26H400M0 58H400M0 90H400M0 122H400M52 0V156M84 0V156M116 0V156M148 0V156M180 0V156M212 0V156M244 0V156M276 0V156M308 0V156M340 0V156"/>
+            </g>
+            <g transform="translate(150 46)">
+              <g fill="none" stroke="#A78BFA" stroke-opacity=".22">
+                <rect x="-6" y="-6" width="72" height="72"/>
+                <rect x="58" y="2" width="24" height="24"/>
+              </g>
+              <g fill="#8B5CF6" opacity=".85">
+                <rect x="16" y="0" width="14" height="14"/>
+                <rect x="30" y="0" width="14" height="14"/>
+                <rect x="2" y="14" width="14" height="14"/>
+                <rect x="44" y="14" width="14" height="14"/>
+                <rect x="2" y="28" width="14" height="14"/>
+                <rect x="16" y="28" width="14" height="14"/>
+                <rect x="30" y="28" width="14" height="14"/>
+                <rect x="44" y="28" width="14" height="14"/>
+                <rect x="2" y="42" width="14" height="14"/>
+                <rect x="44" y="42" width="14" height="14"/>
+              </g>
+              <g fill="#35E7FF">
+                <rect x="16" y="14" width="14" height="14"/>
+                <rect x="30" y="14" width="14" height="14"/>
+                <rect x="16" y="42" width="14" height="14"/>
+                <rect x="30" y="42" width="14" height="14"/>
+              </g>
+              <rect x="60" y="4" width="20" height="20" fill="none" stroke="#35E7FF" stroke-opacity=".5" stroke-dasharray="2 3"/>
+            </g>
+            <text x="386" y="142" text-anchor="end" font-family="Cascadia Mono,Consolas,monospace"
+                  font-size="116" font-weight="700" fill="#FFF" opacity=".045">03</text>
+          </svg>
+          <span>PIXEL-KIT / 003</span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-meta"><span class="rarity">稀有 · RARE</span><span class="mono">2026</span></div>
+          <h3>像素字库<em>PIXEL KIT</em></h3>
+          <p>中文像素字体的子集化与预览工具，导出体积可以压到原来的八分之一。</p>
+          <div class="tags"><span>PYTHON</span><span>FONTTOOLS</span></div>
+          <div class="pc-foot"><span class="stars">★ 92</span><span>已上线</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card r-rare">
+        <div class="pc-art">
+          <svg class="art-svg" viewBox="0 0 400 156" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="a4bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#07191B"/><stop offset="1" stop-color="#0A111F"/>
+              </linearGradient>
+              <radialGradient id="a4g" cx="76%" cy="30%" r="58%">
+                <stop offset="0" stop-color="#4ADE9B" stop-opacity=".26"/>
+                <stop offset="1" stop-color="#4ADE9B" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="156" fill="url(#a4bg)"/>
+            <rect width="400" height="156" fill="url(#a4g)"/>
+            <g stroke="#4ADE9B" stroke-opacity=".08">
+              <path d="M0 30H400M0 62H400M0 94H400M0 126H400M40 0V156M110 0V156M180 0V156M250 0V156M320 0V156"/>
+            </g>
+            <g stroke="#4ADE9B" stroke-opacity=".3" fill="none">
+              <path d="M58 118 L122 66 L206 96 L282 46 L344 74"/>
+              <path d="M122 66 L150 26"/>
+              <path d="M206 96 L182 132"/>
+              <path d="M282 46 L262 16"/>
+            </g>
+            <g fill="#081019" stroke="#4ADE9B" stroke-width="1.5">
+              <circle cx="58" cy="118" r="5"/><circle cx="122" cy="66" r="6.5"/>
+              <circle cx="206" cy="96" r="5"/><circle cx="282" cy="46" r="7"/>
+              <circle cx="344" cy="74" r="4.5"/><circle cx="150" cy="26" r="3.5"/>
+              <circle cx="182" cy="132" r="3.5"/><circle cx="262" cy="16" r="3.5"/>
+            </g>
+            <g fill="#4ADE9B">
+              <circle cx="122" cy="66" r="2.6"/><circle cx="282" cy="46" r="2.6"/>
+            </g>
+            <text x="386" y="142" text-anchor="end" font-family="Cascadia Mono,Consolas,monospace"
+                  font-size="116" font-weight="700" fill="#FFF" opacity=".045">04</text>
+          </svg>
+          <span>LOG-ENGINE / 004</span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-meta"><span class="rarity">稀有 · RARE</span><span class="mono">2026</span></div>
+          <h3>日志引擎<em>LOG ENGINE</em></h3>
+          <p>为这个站点的学习日志而写的 Markdown 渲染器与知识图谱。</p>
+          <div class="tags"><span>TYPESCRIPT</span><span>SQLITE</span></div>
+          <div class="pc-progress"><i style="--w:45%"></i></div>
+          <div class="pc-foot"><span class="stars">★ 41</span><span>开发中 45%</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card r-common">
+        <div class="pc-art">
+          <svg class="art-svg" viewBox="0 0 400 156" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="a5bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0C1626"/><stop offset="1" stop-color="#070B14"/>
+              </linearGradient>
+              <radialGradient id="a5g" cx="46%" cy="52%" r="46%">
+                <stop offset="0" stop-color="#35E7FF" stop-opacity=".3"/>
+                <stop offset="1" stop-color="#35E7FF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="156" fill="url(#a5bg)"/>
+            <rect width="400" height="156" fill="url(#a5g)"/>
+            <g stroke="#9DBBFF" stroke-opacity=".07">
+              <path d="M0 39H400M0 78H400M0 117H400M50 0V156M150 0V156M250 0V156M350 0V156"/>
+            </g>
+            <g fill="none" stroke="#8FB4FF" transform="translate(222 78)">
+              <ellipse rx="132" ry="34" stroke-opacity=".22"/>
+              <ellipse rx="132" ry="34" stroke-opacity=".18" transform="rotate(52)"/>
+              <ellipse rx="132" ry="34" stroke-opacity=".14" transform="rotate(-52)"/>
+            </g>
+            <g transform="translate(222 78)">
+              <circle r="13" fill="#1A2C44" stroke="#35E7FF" stroke-opacity=".7"/>
+              <circle r="5" fill="#35E7FF" opacity=".9"/>
+            </g>
+            <g fill="#FFC857">
+              <circle cx="132" cy="46" r="3.4"/><circle cx="318" cy="104" r="2.6" opacity=".8"/>
+              <circle cx="306" cy="38" r="2" opacity=".6"/>
+            </g>
+            <g fill="#FF5C9E"><circle cx="150" cy="118" r="2.4" opacity=".75"/></g>
+            <text x="386" y="142" text-anchor="end" font-family="Cascadia Mono,Consolas,monospace"
+                  font-size="116" font-weight="700" fill="#FFF" opacity=".045">05</text>
+          </svg>
+          <span>TRISOLARIS / 005</span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-meta"><span class="rarity">普通 · COMMON</span><span class="mono">2025</span></div>
+          <h3>引力沙盒<em>TRISOLARIS</em></h3>
+          <p>用 WebGL 复刻的引力弹弓小游戏，物理引擎完全手写。</p>
+          <div class="tags"><span>WEBGL</span><span>GLSL</span></div>
+          <div class="pc-foot"><span class="stars">★ 23</span><span>实验</span></div>
+        </div>
+      </article>
+
+      <a class="more-tile" href="#">
+        <b>还有 7 个</b>
+        <span>PROJECTS IN THE VAULT</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNAL ================= -->
+<section class="section" id="journal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="num">02</span>LEARNING LOG · 冒险日志</p>
+        <h2>今天又推进了哪一格<em>/ QUEST LOG</em></h2>
+      </div>
+      <a class="link-all" href="#">全部日志 →</a>
+    </div>
+
+    <div class="journal-grid">
+      <aside class="chapter-panel">
+        <div class="panel">
+          <div class="panel-title"><span class="mono">章节 CHAPTERS</span><span class="mono">86</span></div>
+          <ul class="chapter-list">
+            <li><a class="on" href="#">2026 · Q4 <b>12 篇</b></a></li>
+            <li><a href="#">2026 · Q3 <b>28 篇</b></a></li>
+            <li><a href="#">2026 · Q2 <b>21 篇</b></a></li>
+            <li><a href="#">2026 · Q1 <b>25 篇</b></a></li>
+            <li><a href="#">2025 · 归档 <b>64 篇</b></a></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span class="mono">统计 STATS</span></div>
+          <div class="mini-stats">
+            <div><b>104</b><span>连续记录（天）</span></div>
+            <div><b>12.4w</b><span>累计字数</span></div>
+            <div><b>42</b><span>读完的书/课</span></div>
+            <div><b>6</b><span>解锁成就</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <ol class="timeline">
+        <li class="tl-item now">
+          <span class="tl-node"></span>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <h4>Rust 程序设计语言 · 第 5–6 章</h4>
+                <div class="tl-date">2026.12.02 · WED</div>
+              </div>
+              <span class="badge done">✓ 已完成</span>
+            </div>
+            <p>用所有权和借用把之前那个 JSON 解析器重写了一遍。编译器第一次全部通过的时候，比打 Boss 还爽。</p>
+            <div class="tl-tags"><span>#Rust</span><span>#读书笔记</span><span class="xp-gain">+240 EXP</span></div>
+          </div>
+        </li>
+
+        <li class="tl-item now">
+          <span class="tl-node"></span>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <h4>数据库内核月：B+ 树 · 第 3 周</h4>
+                <div class="tl-date">2026.11.24 · MON</div>
+              </div>
+              <span class="badge doing">▶ 进行中</span>
+            </div>
+            <p>Buffer Pool 做完了，命中率 96%。这周在啃 WAL 的崩溃恢复，已经写了两篇长笔记。</p>
+            <div class="tl-tags"><span>#数据库</span><span>#CMU15-445</span><span class="xp-gain">+120 EXP</span></div>
+            <div class="tl-prog"><span class="bar"><i style="--w:62%"></i></span><em>62%</em></div>
+          </div>
+        </li>
+
+        <li class="tl-item">
+          <span class="tl-node"></span>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <h4>《数据密集型应用系统设计》第一遍读完</h4>
+                <div class="tl-date">2026.11.10 · TUE</div>
+              </div>
+              <span class="badge done">✓ 已完成</span>
+            </div>
+            <p>八篇笔记，一万两千字。最大的收获是终于能把「一致性」讲成一句人话。</p>
+            <div class="tl-tags"><span>#分布式</span><span>#读书笔记</span><span class="xp-gain">+520 EXP</span></div>
+          </div>
+        </li>
+
+        <li class="tl-item now">
+          <span class="tl-node"></span>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <h4>用 WebGL 做一个贪吃蛇</h4>
+                <div class="tl-date">2026.10.28 · WED</div>
+              </div>
+              <span class="badge doing">▶ 进行中</span>
+            </div>
+            <p>关卡编辑器好了，蛇的皮肤支持导入像素图。目前卡在 AABB 与网格的碰撞判定上。</p>
+            <div class="tl-tags"><span>#WebGL</span><span>#小游戏</span><span class="xp-gain">+80 EXP</span></div>
+            <div class="tl-prog"><span class="bar"><i style="--w:38%"></i></span><em>38%</em></div>
+          </div>
+        </li>
+
+        <li class="tl-item">
+          <span class="tl-node"></span>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <h4>连续记录 100 天</h4>
+                <div class="tl-date">2026.10.15 · THU</div>
+              </div>
+              <span class="badge achv">✦ 成就解锁</span>
+            </div>
+            <p>从盛夏写到入冬，最长的一段连击。解锁称号「日更机器」。</p>
+            <div class="tl-tags"><span>#里程碑</span><span>#习惯</span><span class="xp-gain">+1000 EXP</span></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACHIEVEMENTS ================= -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span><span class="num">03</span>ACHIEVEMENTS · 成就墙</p>
+        <h2>已解锁的徽章<em>/ BADGES</em></h2>
+      </div>
+      <p class="sec-desc">把学习过程里那些「熬过来了」的瞬间，做成一块可以挂起来的牌子。</p>
+    </div>
+    <div class="achv-row">
+      <div class="achv"><div class="icon"><span>◆</span></div><b>百天连击</b><span>2026.10.15</span></div>
+      <div class="achv"><div class="icon"><span>★</span></div><b>开源首星</b><span>2026.08.02</span></div>
+      <div class="achv"><div class="icon"><span>⚔</span></div><b>全栈觉醒</b><span>2026.06.19</span></div>
+      <div class="achv"><div class="icon"><span>▦</span></div><b>像素控</b><span>2026.05.07</span></div>
+      <div class="achv"><div class="icon"><span>✎</span></div><b>文档狂人</b><span>2026.03.22</span></div>
+      <div class="achv"><div class="icon"><span>☾</span></div><b>夜猫子</b><span>2026.01.11</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="save-point" id="about">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#"><span class="brand-mark"></span>NOVA<em>//</em>LOG</a>
+        <p>一个把学习记录当游戏存档来做的个人站。<br>持续更新中，欢迎来信交换存档。</p>
+      </div>
+      <div class="foot-col">
+        <h5>FIND ME</h5>
+        <a href="#">GitHub / @linmo</a>
+        <a href="#">Email / hey@linmo.dev</a>
+        <a href="#">Bilibili / 林默的存档点</a>
+      </div>
+      <div class="foot-col">
+        <h5>EXPLORE</h5>
+        <a href="#projects">项目库</a>
+        <a href="#journal">冒险日志</a>
+        <a href="#skills">成就墙</a>
+      </div>
+      <div class="foot-col">
+        <h5>SYSTEM</h5>
+        <a href="#">RSS / feed.xml</a>
+        <a href="#">现在在做什么</a>
+        <a href="#">本站技术栈</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 LIN MO · 设计稿 v1 · 由 Next.js 与一点执念驱动</span>
+      <span class="press">PRESS ANY KEY TO CONTINUE ▮</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// screenshot helper: a 1px marker at the very bottom so previews can be cropped exactly
+if (location.search.indexOf('shot=1') > -1) {
+  var m = document.createElement('div');
+  m.style.cssText = 'height:1px;width:100%;background:#FF00FF;font-size:0;line-height:0';
+  document.body.appendChild(m);
+}
+</script>
+</body>
+</html>
