@@ -29,11 +29,6 @@ site/                        网站成品（部署时上传这个文件夹）
   _headers                   Cloudflare 响应头配置
   README.md                  站点说明（如何加内容）
   DEPLOY.md                  部署说明
-design/                      设计过程
-  v3/                        V3 设计稿、设计说明、对比图
-  v3-paper/                  羊皮纸卡面备选稿
-  site-v3-final/             V3 最终本地截图
-项目复盘.md                  阶段性复盘
 ```
 
 ## 本地构建与预览
