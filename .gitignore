@@ -1,5 +1,7 @@
 # 本地临时文件（浏览器测试、截图、缓存）
 .tmp/
+design/
+项目复盘.md/
 .wrangler/
 node_modules/
 

@@ -1,6 +1,6 @@
 /* 由 tools/build.js 生成，请勿手改。内容改 content/ 下的 md 后重新构建。 */
 window.SITE = {
-  "builtAt": "2026-12-18T08:43:18.902Z",
+  "builtAt": "2026-12-20T07:27:58.050Z",
   "profile": {
     "name": "沙宁",
     "handle": "SHA NING",

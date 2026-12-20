@@ -1,14 +1,10 @@
-# NOVA//LOG
+# 8-bit RPG STYLE
 
-沙宁的个人网站：把项目、学习日志和个人经历做成一个 8-bit RPG 的「存档点」。
+8bit风格的个人网站：把项目、学习日志和个人经历做成一个 8-bit RPG 的「存档点」。
 
 - 在线站点：<https://baixiaohua.top>
-- 阶段复盘：[项目复盘.md](项目复盘.md)
-- V3 设计说明：[design/v3/design-notes.md](design/v3/design-notes.md)
 - 站点说明：[site/README.md](site/README.md)
 - 部署说明：[site/DEPLOY.md](site/DEPLOY.md)
-
-![首页](design/site-v3-final/home.png)
 
 ## 这个项目是什么
 
